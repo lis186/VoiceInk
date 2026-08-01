@@ -12757,6 +12757,22 @@
         }
       }
     },
+    "Re-enhancement failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneute Verbesserung fehlgeschlagen: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新润色失败：%@"
+          }
+        }
+      }
+    },
     "Re-enhancement successful" : {
       "localizations" : {
         "de" : {
@@ -14913,6 +14929,7 @@
       }
     },
     "Skip" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15037,6 +15054,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳过简短转写"
+          }
+        }
+      }
+    },
+    "Skip This Step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Schritt überspringen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳过此步骤"
           }
         }
       }
@@ -16947,6 +16981,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "转写模型"
+          }
+        }
+      }
+    },
+    "Transcription saved, but enhancement failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transkription gespeichert, aber Verbesserung fehlgeschlagen: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "转写已保存，但润色失败：%@"
           }
         }
       }

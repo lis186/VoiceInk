@@ -4,7 +4,7 @@ WHISPER_CPP_DIR := $(DEPS_DIR)/whisper.cpp
 FRAMEWORK_PATH := $(WHISPER_CPP_DIR)/build-apple/whisper.xcframework
 LOCAL_DERIVED_DATA := $(CURDIR)/.local-build
 
-.PHONY: all clean whisper setup build local check healthcheck help dev run share sync-check sync
+.PHONY: all clean whisper setup build local check healthcheck help dev run share sync-check sync release release-setup
 
 # Default target
 all: check build
@@ -132,6 +132,18 @@ share:
 	echo "  2. Open Terminal, cd to the unzipped folder" && \
 	echo "  3. Run: bash install.sh"
 
+# Build a signed, notarized DMG and matching local Sparkle Appcast.
+release: whisper
+	@if [ -n "$(NOTES)" ]; then \
+		./scripts/release.sh --notes "$(NOTES)" $(RELEASE_ARGS); \
+	else \
+		./scripts/release.sh $(RELEASE_ARGS); \
+	fi
+
+# Store Apple's notarization credentials securely in Keychain.
+release-setup:
+	@./scripts/setup-release-notarization.sh
+
 # Check upstream for new commits worth porting (read-only, touches nothing)
 # ponytail: edit NOISE regex below to tune what gets filtered out
 NOISE := l10n|localization|German|zh-Hans|Simplified Chinese|Bump build|Update to 1\.|version update|Updated to
@@ -171,6 +183,8 @@ help:
 	@echo "  local              Build for local use (no Apple Developer certificate needed)"
 	@echo "  run                Launch the built VoiceInk app"
 	@echo "  dev                Build and run the app (for development)"
+	@echo "  release            Build DMG and Appcast using release-notes/<version>.html"
+	@echo "  release-setup      Store notarization credentials in Keychain"
 	@echo "  all                Run full build process (default)"
 	@echo "  share              Package app + install script into ~/Downloads/VoiceInk-share.zip"
 	@echo "  clean              Remove build artifacts"
