@@ -127,7 +127,7 @@ actor VoiceInkRefineInferenceEngine {
                         output.append(contentsOf: text)
                     case .info:
                         break
-                    case .toolCall:
+                    case .toolCall, .rejectedToolCall:
                         break
                     }
                 }
