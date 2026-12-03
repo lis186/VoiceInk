@@ -55,10 +55,10 @@ build: setup
 	@APP_PATH=$$(find "$$HOME/Library/Developer/Xcode/DerivedData" -path "*/VoiceInk-*/Build/Products/Debug/VoiceInk Dev.app" -type d 2>/dev/null | head -1) && \
 	if [ -n "$$APP_PATH" ]; then \
 		echo "Re-signing with stable certificate..."; \
-		codesign --force --deep --sign "VoiceInk Local Build" \
+		codesign --force --deep --sign "VoiceInk Local Signing" \
 			--entitlements $(CURDIR)/VoiceInk/VoiceInk.local.entitlements \
 			"$$APP_PATH"; \
-		echo "Signed with VoiceInk Local Build certificate"; \
+		echo "Signed with VoiceInk Local Signing certificate"; \
 		rm -rf "/Applications/VoiceInk Dev.app"; \
 		ditto "$$APP_PATH" "/Applications/VoiceInk Dev.app"; \
 		echo "Installed to /Applications/VoiceInk Dev.app"; \
