@@ -2,6 +2,7 @@ import AppKit
 import SwiftUI
 
 struct ModelCardView: View {
+    @EnvironmentObject private var transcriptionModelManager: TranscriptionModelManager
     let model: any TranscriptionModel
     let isDownloaded: Bool
     let downloadProgress: [String: Double]
@@ -47,6 +48,13 @@ struct ModelCardView: View {
                 if let nativeAppleModel = model as? NativeAppleModel {
                     NativeAppleModelCardView(
                         model: nativeAppleModel
+                    )
+                }
+            case .qwen3FluidAudio, .qwen3MLX:
+                if let qwen3Model = model as? Qwen3Model {
+                    Qwen3ModelCardRowView(
+                        model: qwen3Model,
+                        transcriptionModelManager: transcriptionModelManager
                     )
                 }
             default:

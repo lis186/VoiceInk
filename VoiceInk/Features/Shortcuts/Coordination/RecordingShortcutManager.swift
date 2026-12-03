@@ -294,6 +294,10 @@ class RecordingShortcutManager: ObservableObject {
         return isPrimaryShortcutConfigured && isSecondaryShortcutConfigured
     }
 
+    func cleanup() {
+        removeAllMonitoring(reason: "cleanup")
+    }
+
     func updateShortcutStatus() {
         // Called when a shortcut changes
         refreshShortcutMonitoring(reason: "status-update")

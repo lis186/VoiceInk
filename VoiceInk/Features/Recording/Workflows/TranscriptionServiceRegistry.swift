@@ -17,6 +17,8 @@ class TranscriptionServiceRegistry {
     private(set) lazy var cloudTranscriptionService = CloudTranscriptionService()
     private(set) lazy var nativeAppleTranscriptionService = NativeAppleTranscriptionService()
     private(set) lazy var fluidAudioTranscriptionService = FluidAudioTranscriptionService()
+    private(set) lazy var qwen3FluidAudioTranscriptionService = Qwen3FluidAudioTranscriptionService()
+    private(set) lazy var qwen3MLXTranscriptionService = Qwen3MLXTranscriptionService()
     private var cachedTranscribeCppTranscriptionService: TranscribeCppTranscriptionService?
 
     var transcribeCppTranscriptionService: TranscribeCppTranscriptionService {
@@ -40,6 +42,10 @@ class TranscriptionServiceRegistry {
             return localTranscriptionService
         case .fluidAudio:
             return fluidAudioTranscriptionService
+        case .qwen3FluidAudio:
+            return qwen3FluidAudioTranscriptionService
+        case .qwen3MLX:
+            return qwen3MLXTranscriptionService
         case .transcribeCpp:
             return transcribeCppTranscriptionService
         case .nativeApple:
